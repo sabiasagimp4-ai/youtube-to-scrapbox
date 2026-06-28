@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube to Obsidian — 設定</title>
+  <style>
+    body {
+      width: 480px;
+      padding: 24px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+    }
+    h2 { margin: 0 0 20px; font-size: 18px; }
+    .section {
+      margin-bottom: 20px;
+      padding: 16px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+    .section h3 {
+      margin: 0 0 14px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #666;
+    }
+    label { display: block; margin-bottom: 14px; }
+    label span { display: block; margin-bottom: 4px; font-weight: 600; font-size: 13px; }
+    label small { display: block; color: #888; font-size: 11px; margin-bottom: 5px; }
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: monospace;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, select:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 2px #ede9fe;
+    }
+    /* プロバイダータブ */
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      flex: 1;
+      padding: 8px;
+      text-align: center;
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #888;
+      background: white;
+    }
+    .tab.active { border-color: #7c3aed; color: #7c3aed; background: #faf5ff; }
+    .provider-panel { display: none; }
+    .provider-panel.active { display: block; }
+    button {
+      padding: 10px 24px;
+      background: #7c3aed;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    button:hover { background: #6d28d9; }
+    #saved { display: none; margin-left: 12px; color: #1a7a3c; font-size: 13px; }
+    .radio-option { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-weight: 600; }
+    .radio-option:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <h2>YouTube to Obsidian — 設定</h2>
+
+  <div class="section">
+    <h3>出力先</h3>
+    <label class="radio-option">
+      <input type="radio" name="outputTarget" value="obsidian" id="outputTargetObsidian" checked>
+      Obsidian
+    </label>
+    <label class="radio-option">
+      <input type="radio" name="outputTarget" value="scrapbox" id="outputTargetScrapbox">
+      Scrapbox
+    </label>
+  </div>
+
+  <div class="section">
+    <h3>Obsidian</h3>
+    <label>
+      <span>Vault 名</span>
+      <small>ObsidianのVault名（フォルダ名）</small>
+      <input type="text" id="vault" placeholder="例: my-vault">
+    </label>
+    <label>
+      <span>保存先パス</span>
+      <small>Vault内の相対パス（末尾スラッシュなし）</small>
+      <input type="text" id="savePath" placeholder="例: Notes/YouTube">
+    </label>
+    <label>
+      <span>Local REST API キー</span>
+      <small>コミュニティプラグイン「Local REST API」のAPIキー。クレジットのクリエイター名をVaultのノートと自動リンクするために使用。未設定ならリンクしない。</small>
+      <input type="password" id="obsidianApiKey" placeholder="（Local REST APIプラグインの設定画面でコピー）">
+    </label>
+    <label>
+      <span>Local REST API ポート</span>
+      <small>デフォルト: 27124（HTTPポート）</small>
+      <input type="text" id="obsidianApiPort" placeholder="27124">
+    </label>
+  </div>
+
+  <div class="section">
+    <h3>Scrapbox</h3>
+    <label>
+      <span>プロジェクト名</span>
+      <small>ScrapboxのプロジェクトURL(scrapbox.io/プロジェクト名/...)の2番目のパス部分</small>
+      <input type="text" id="scrapboxProject" placeholder="例: karureference">
+    </label>
+    <label>
+      <span>名前マッピングページ</span>
+      <small>表記ゆれ(例:「山口駿, Shun Yamaguchi」のようにカンマ区切りで正式名と別名を1行に並べる。ローマ字名は構成文字の一致率が高い(語順違いなど)場合は自動補完するので別途書く必要なし)を書いたScrapboxページのタイトル。クレジットの人物名リンク化に使用。未作成/未設定でもエラーにはならない</small>
+      <input type="text" id="scrapboxNameMappingPage" placeholder="例: 名前マッピング">
+    </label>
+    <label>
+      <span>Gyazo Access Token</span>
+      <small>Twitter/Xの動画フレームをキャプチャしてサムネイル表示するために使用(<a href="https://gyazo.com/api" target="_blank">gyazo.com/api</a>で取得、未設定でも他の機能は動作します)</small>
+      <input type="password" id="gyazoAccessToken" placeholder="（任意）">
+    </label>
+    <label>
+      <span>Discord Webhook URL</span>
+      <small>Scrapboxへの保存が完了するたび(新規・上書き問わず)に通知を送る。Discordのチャンネル設定→連携サービス→ウェブフックで作成。未設定なら通知しない</small>
+      <input type="password" id="discordWebhookUrl" placeholder="（任意）https://discord.com/api/webhooks/...">
+    </label>
+  </div>
+
+  <div class="section">
+    <h3>AI プロバイダー</h3>
+
+    <div class="tabs">
+      <div class="tab active" id="tab-local" data-target="panel-local">Local (LM Studio)</div>
+      <div class="tab" id="tab-openrouter" data-target="panel-openrouter">OpenRouter</div>
+      <div class="tab" id="tab-gemini" data-target="panel-gemini">Gemini</div>
+    </div>
+    <input type="hidden" id="provider" value="local">
+
+    <div class="provider-panel active" id="panel-local">
+      <label>
+        <span>サーバーURL</span>
+        <small>LM StudioのベースURL（末尾スラッシュなし）</small>
+        <input type="text" id="lmBase" placeholder="例: http://127.0.0.1:1234">
+      </label>
+      <label>
+        <span>モデル名</span>
+        <small>LM StudioのLoaded Modelsに表示されるID</small>
+        <input type="text" id="model" placeholder="例: qwen/qwen2.5-7b-instruct">
+      </label>
+    </div>
+
+    <div class="provider-panel" id="panel-openrouter">
+      <label>
+        <span>APIキー</span>
+        <small><a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a> で取得</small>
+        <input type="password" id="openrouterKey" placeholder="sk-or-v1-...">
+      </label>
+      <label>
+        <span>モデル名</span>
+        <small>無料モデル例: google/gemma-3-4b-it:free / meta-llama/llama-3.2-3b-instruct:free</small>
+        <input type="text" id="openrouterModel" placeholder="例: google/gemma-3-4b-it:free">
+      </label>
+    </div>
+
+    <div class="provider-panel" id="panel-gemini">
+      <label>
+        <span>APIキー</span>
+        <small><a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com/app/apikey</a> で取得（無料）</small>
+        <input type="password" id="geminiKey" placeholder="AIza...">
+      </label>
+      <label>
+        <span>モデル名</span>
+        <small>無料モデル例: gemini-2.0-flash / gemini-1.5-flash</small>
+        <input type="text" id="geminiModel" placeholder="例: gemini-2.0-flash">
+      </label>
+    </div>
+  </div>
+
+  <button id="saveBtn">保存</button>
+  <span id="saved">✓ 保存しました</span>
+
+  <script src="options.js"></script>
+</body>
+</html>

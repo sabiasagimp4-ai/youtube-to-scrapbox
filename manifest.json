@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube to Obsidian",
+  "version": "1.2.0",
+  "description": "YouTube/ニコニコ動画の動画情報をObsidianノートまたはScrapboxページとして保存",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube to Obsidian"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "tabs", "notifications"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://localhost:1234/*",
+    "http://127.0.0.1:1234/*",
+    "http://*/*",
+    "https://openrouter.ai/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://scrapbox.io/*",
+    "https://discord.com/*",
+    "https://discordapp.com/*",
+    "https://upload.gyazo.com/*",
+    "https://pbs.twimg.com/*",
+    "https://video.twimg.com/*",
+    "https://img.cdn.nimg.jp/*",
+    "https://i.vimeocdn.com/*",
+    "https://*.fbcdn.net/*",
+    "https://*.cdninstagram.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["content.js"]
+    },
+    {
+      "matches": ["https://www.nicovideo.jp/watch/*"],
+      "js": ["content-niconico.js"]
+    },
+    {
+      "matches": ["https://vimeo.com/*", "https://www.vimeo.com/*"],
+      "js": ["content-vimeo.js"]
+    },
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "js": ["content-instagram.js"]
+    }
+  ]
+}

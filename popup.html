@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 360px;
+      padding: 14px;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+    }
+    h2 { margin: 0 0 10px; font-size: 15px; }
+
+    #lm-indicator {
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    #lm-indicator.pending { background: #f5f5f5; color: #666; }
+    #lm-indicator.ok      { background: #e6f9ed; color: #1a7a3c; }
+    #lm-indicator.error   { background: #fde8e8; color: #a31a1a; }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #7c3aed;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* 進捗バー */
+    #progress-wrap {
+      display: none;
+      margin-top: 12px;
+    }
+    #progress-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: #888;
+    }
+    #progress-steps .step { flex: 1; text-align: center; }
+    #progress-steps .step.active { color: #7c3aed; font-weight: bold; }
+    #progress-steps .step.done   { color: #1a7a3c; }
+    #progress-bar-track {
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    #progress-bar-fill {
+      height: 100%;
+      background: #7c3aed;
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    #status {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 4px;
+      display: none;
+      white-space: pre-wrap;
+      word-break: break-all;
+      font-size: 12px;
+    }
+    #status.info  { background: #e8f4fd; color: #1a6fa3; display: block; }
+    #status.ok    { background: #e6f9ed; color: #1a7a3c; display: block; }
+    #status.error { background: #fde8e8; color: #a31a1a; display: block; }
+
+    #log {
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      font-family: monospace;
+      font-size: 10px;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h2 style="margin:0">YouTube → Obsidian</h2>
+    <a id="settingsLink" href="#" style="font-size:11px;color:#7c3aed;text-decoration:none">⚙ 設定</a>
+  </div>
+  <div id="lm-indicator" class="pending">⏳ 接続確認中...</div>
+  <button id="saveBtn">Obsidianに保存</button>
+
+  <div id="progress-wrap">
+    <div id="progress-steps">
+      <div class="step" id="step-1">① ページ取得</div>
+      <div class="step" id="step-2">② AI解析</div>
+      <div class="step" id="step-3">③ 保存</div>
+    </div>
+    <div id="progress-bar-track">
+      <div id="progress-bar-fill"></div>
+    </div>
+  </div>
+
+  <div id="status"></div>
+  <div id="log"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
